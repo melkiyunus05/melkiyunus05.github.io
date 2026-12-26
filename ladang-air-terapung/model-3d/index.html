@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Model 3D ubin Ladang Air Terapung</title>
+<meta name="description" content="Model tiga dimensi ubin destilasi terapung yang dapat diputar, dibuka, diurai, dan dipotong.">
+<meta name="theme-color" content="#0b5964"><link rel="icon" href="../ikon.svg">
+<link rel="stylesheet" href="../huruf/huruf.css">
+<style>
+:root{--laut:#0b5964;--padi:#f2c230;--ink:#10292e;--sub:#48636a;--line:#c9d8da}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}html,body{height:100%}body{margin:0;color:var(--ink);background:#fff;font:16px/1.45 Archivo,"Segoe UI",sans-serif;display:grid;grid-template:auto minmax(0,1fr)/minmax(0,1fr) 340px;height:100svh}
+header{grid-column:1/-1;background:var(--padi);color:#2a2203;padding:12px max(16px,2vw);display:flex;flex-wrap:wrap;gap:4px 24px;align-items:baseline;justify-content:space-between}h1{font-size:clamp(21px,2.6vw,30px);line-height:1.05;margin:0;font-weight:800;font-stretch:88%}header a{color:inherit;font-weight:650}
+#v{position:relative;background:#cfe3ea;overflow:hidden}#c{display:block;width:100%;height:100%;touch-action:none;cursor:grab}#c:active{cursor:grabbing}#muat,#gagal{position:absolute;inset:auto 0 0 0;padding:14px 16px;background:rgba(11,89,100,.92);color:#fff;font-weight:650}#gagal img{display:block;width:100%;max-width:820px;margin:10px auto 0}
+#awal{position:absolute;right:12px;top:12px;background:rgba(255,255,255,.92);border:1px solid var(--line)}
+aside{overflow:auto;padding:16px 18px 24px;border-left:1px solid var(--line)}button,input{font:inherit;color:inherit}button{cursor:pointer;min-height:44px;padding:0 14px;border-radius:4px;border:2px solid var(--ink);background:none;font-weight:650}:focus-visible{outline:3px solid #c7341c;outline-offset:2px}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr}.seg button{border-radius:0;margin-left:-2px;padding:0 6px}.seg button:first-child{border-radius:4px 0 0 4px;margin-left:0}.seg button:last-child{border-radius:0 4px 4px 0}[aria-pressed=true]{background:var(--laut);border-color:var(--laut);color:#fff}
+.k{padding:14px 0 0}.k>div:first-child{display:flex;justify-content:space-between;gap:12px}.k label{font-weight:650}.k output{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}.k input[type=range]{width:100%;height:36px;accent-color:var(--laut);margin:0}.k small{display:block;color:var(--sub);font-size:14px}#buka{width:100%;margin-top:14px;background:var(--laut);border-color:var(--laut);color:#fff}
+.c{display:flex;gap:10px;align-items:center;min-height:44px}.c input{width:24px;height:24px;accent-color:var(--laut)}#info{margin-top:16px;padding:12px 14px;background:#fdf3cf;min-height:70px}#info b{font-size:18px}
+h2{font-size:17px;margin:20px 0 4px;font-weight:750}table{border-collapse:collapse;width:100%;font-size:15px}td{padding:6px 0;border-top:1px solid var(--line);vertical-align:top}td:last-child{text-align:right;font-weight:650;white-space:nowrap;padding-left:10px}aside p{font-size:14.5px;color:var(--sub);margin:8px 0}
+@media(max-width:820px){body{display:block;height:auto}#v{height:62svh}aside{border-left:0;border-top:1px solid var(--line)}}
+</style></head><body>
+<header><h1>Ubin Ladang Air Terapung</h1><a href="../simulasi/">Coba simulasi desa</a></header>
+<main id="v"><canvas id="c" aria-label="Model tiga dimensi ubin destilasi terapung, dapat diputar"></canvas><button id="awal">Pandangan awal</button><div id="muat" role="status">Memuat model</div><div id="gagal" hidden>Peramban ini tidak dapat menampilkan 3D. Berikut gambar rancangannya.<img src="../gambar/adegan.jpg" alt="Empat adegan kerja ubin destilasi terapung"></div></main>
+<aside>
+<div class="seg" role="group" aria-label="Tampilan"><button data-mode="laut">Di air</button><button data-mode="urai">Terurai</button><button data-mode="potong">Potongan</button></div>
+<button id="buka" data-u="laut">Buka tudung</button>
+<div class="k" data-u="laut"><div><label for="ombak">Tinggi ombak</label><output id="o_ombak"></output></div><input type="range" id="ombak" min="0" max="15" step="1"><small>Gerak naik turun dan oleng dihitung dari massa 23,1 kg dan gaya apung.</small></div>
+<label class="c" data-u="laut"><input type="checkbox" id="air" checked> Tampilkan uap dan embun</label>
+<div class="k" data-u="urai"><div><label for="urai">Jarak antarbagian</label></div><input type="range" id="urai" min="0" max="100" value="0"></div>
+<div data-u="potong"><div class="seg" role="group" aria-label="Arah potong" style="margin-top:14px"><button data-sisi="melintang" aria-pressed="true">Melintang</button><button data-sisi="memanjang" aria-pressed="false">Memanjang</button></div><div class="k"><div><label for="potong">Letak potongan</label><output id="o_potong"></output></div><input type="range" id="potong" min="0" max="100" value="50"></div></div>
+<div id="info" aria-live="polite"></div>
+<h2>Ukuran utama</h2>
+<table><tr><td>Bidang serap</td><td>1.000 × 1.000 mm</td></tr><tr><td>Pelat isolator</td><td>1.100 × 1.100 mm</td></tr><tr><td>Tinggi pelat ke puncak</td><td>487 mm</td></tr><tr><td>Kemiringan tudung</td><td>35°</td></tr><tr><td>Massa kering</td><td>12,1 kg</td></tr><tr><td>Massa saat bekerja</td><td>23,1 kg</td></tr><tr><td>Sarat saat bekerja</td><td>21 mm</td></tr></table>
+<p>Rancangan ini belum dibuat dan belum diuji. Laut, dermaga, uap, embun, dan wadah air merupakan ilustrasi cara kerja. Alat dirancang untuk perairan tenang, dan pengaruh ombak terhadap kekuatannya belum dihitung.</p>
+<p>Melki Yunus Sitorus, Departemen Fisika, Universitas Indonesia, 2026.</p>
+</aside>
+<script src="app.js"></script></body></html>
